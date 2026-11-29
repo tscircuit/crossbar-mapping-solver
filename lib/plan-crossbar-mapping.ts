@@ -119,6 +119,17 @@ const validateAndSortColumns = (
           `columns[${columnIndex}].vias[${viaIndex}] must be below the horizontal fanout line`,
         )
       }
+      for (let prevIndex = 0; prevIndex < viaIndex; prevIndex++) {
+        const prevVia = column.vias[prevIndex]
+        if (
+          prevVia &&
+          Math.abs(via.y - prevVia.y) <= (via.diameter + prevVia.diameter) / 2
+        ) {
+          throw new Error(
+            `columns[${columnIndex}].vias[${prevIndex}] and vias[${viaIndex}] overlap vertically`,
+          )
+        }
+      }
 
       seenNetIds.add(via.netId)
     }
